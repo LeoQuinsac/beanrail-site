@@ -42,3 +42,11 @@ Before going live, replace `api.beanrail.dev` with the real app host in
   under `/site` on the app host and at the root of the static host).
 - [ ] Add real testimonials from the first pilots.
 - [x] Blog index live — add a changelog when shipping major releases.
+
+## Live now: GitHub Pages mirror
+
+`https://leoquinsac.github.io/beanrail-site/` mirrors the same files (repo
+`LeoQuinsac/beanrail-site`). A `404.html` bridges app-only paths (`/docs`,
+`/portal`, `/support`, `/openapi.json`) to the app host — update `APP_HOST`
+there when the tunnel URL changes, and remove the bridge once beanrail.com is
+deployed with `_redirects`.
