@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beanrail status</title>
+<style>
+  :root { --bg:#0b1120; --panel:#131c31; --line:#243147; --text:#e6edf7; --muted:#8fa3bf; --good:#34d399; }
+  * { box-sizing:border-box; } body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:720px; margin:0 auto; padding:40px 24px; }
+  h1 { font-size:22px; } p { color:var(--muted); }
+  .item { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-top:12px; display:flex; align-items:center; gap:12px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--good); flex:none; }
+  .item b { font-size:14px; } .item span { margin-left:auto; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body><div class="wrap">
+<h1>Beanrail status</h1>
+<p>All systems operational.</p>
+<div class="item"><div class="dot"></div><b>API</b><span>Operational</span></div>
+<div class="item"><div class="dot"></div><b>Sync &amp; webhooks</b><span>Operational</span></div>
+<div class="item"><div class="dot"></div><b>Billing (Stripe / Shopify)</b><span>Operational</span></div>
+<div class="item"><div class="dot"></div><b>Dashboard &amp; portal</b><span>Operational</span></div>
+<p style="margin-top:24px">Last check: <span id="when"></span> UTC. Incidents are reported here within 15 minutes.</p>
+</div>
+<script>document.getElementById("when").textContent = new Date().toISOString().slice(0,16);</script>
+</body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2X vs Finaloop vs Beanrail (API) — how Shopify bookkeeping data stacks compare — Beanrail</title>
+<meta name="description" content="A2X and Finaloop are great for merchants who want a human UI. Beanrail is the API-first option for agencies and apps that want clean financial JSON, true margin (COGS), and webhooks — at 10–20x lower cost per store.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:40px 24px;color:#0f172a;line-height:1.7;background:#fff}
+  h1{font-size:28px;line-height:1.3} h2{font-size:20px;margin-top:40px} p,li{font-size:16px;color:#334155}
+  .meta{color:#64748b;font-size:14px} a{color:#4f46e5} table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+  th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0} th{color:#64748b;font-size:12px;text-transform:uppercase}
+  .cta{display:inline-block;background:#4f46e5;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;margin-top:12px;font-weight:600}
+  .callout{background:#eef2ff;border-left:4px solid #4f46e5;padding:14px 18px;border-radius:8px;margin:24px 0}
+</style>
+</head><body>
+<p class="meta"><a href="./">Beanrail blog</a> · 2026-08-07</p>
+<h1>A2X vs Finaloop vs Beanrail: what bookkeeping agencies should actually buy</h1>
+
+<p>If you run an e-commerce bookkeeping agency, you already know the two
+household names: <strong>A2X</strong> (reconciliation into QuickBooks/Xero) and
+<strong>Finaloop</strong> (full-service automated bookkeeping). Both are good
+products — for merchants who want a human UI. This post is about a different
+question: <em>what do you choose when the data needs to feed <u>your</u> stack?</em></p>
+
+<h2>What A2X and Finaloop actually cost</h2>
+<p>Published pricing (2026): A2X runs <strong>$29–1,039/mo</strong> depending on
+order volume — a $8M brand typically pays $79–115/mo per store. Finaloop is
+<strong>$245–995/mo plus a $850 setup fee</strong>. Per store, an agency with 20
+clients is looking at $1,500–4,000/mo just for the bookkeeping data layer.</p>
+<p>On top of that, both tools are closed: they push journal entries into an
+accounting package. There is no developer API to pull normalized payouts, fees,
+refunds, and per-order margin into your own dashboard, reporting, or client
+portal.</p>
+
+<h2>The gap: normalized financial data as a product</h2>
+<p>Shopify's own reports give you payouts and fees, but they are not
+accounting-ready: fees are embedded in balance transactions, refunds arrive
+late, COGS is not tracked, and there is no per-order margin. Building this
+pipeline once costs an agency weeks of engineering — then it breaks every time
+Shopify changes an API version.</p>
+<p><strong>Beanrail</strong> is the API-first alternative: it connects to a
+store, syncs orders, refunds, payouts and balance transactions, and returns
+clean JSON with classified transactions and true per-order/per-SKU margin
+(revenue − fees − refunds − COGS − shipping), plus webhooks. You embed it in
+your own product instead of adapting your workflow to someone else's UI.</p>
+
+<h2>Side-by-side</h2>
+<table>
+<tr><th></th><th>A2X</th><th>Finaloop</th><th>Beanrail API</th></tr>
+<tr><td>Primary buyer</td><td>Merchant</td><td>Merchant (full-service)</td><td>Agencies &amp; apps</td></tr>
+<tr><td>Developer API</td><td>No</td><td>No</td><td><strong>Yes (REST + webhooks)</strong></td></tr>
+<tr><td>True margin with COGS</td><td>No</td><td>Partial</td><td><strong>Yes, per SKU</strong></td></tr>
+<tr><td>White-label / multi-client</td><td>No</td><td>No</td><td><strong>Yes (Agency plan)</strong></td></tr>
+<tr><td>Price (20 stores)</td><td>$1,500–4,000/mo</td><td>$5,000+/mo + setup</td><td><strong>$249–499/mo</strong></td></tr>
+<tr><td>Data feeds your stack</td><td>Journal entries only</td><td>Closed</td><td><strong>JSON + CSV reports</strong></td></tr>
+</table>
+
+<h2>When to pick which</h2>
+<ul>
+<li><strong>Pick A2X/Finaloop</strong> if your client is a merchant who wants a
+managed bookkeeping service with a human interface.</li>
+<li><strong>Pick Beanrail</strong> if you are an agency or app builder that
+wants financial data <em>inside your own product</em>, per client, white-label,
+at a cost that scales with your margin — not with every client's order volume.</li>
+</ul>
+
+<div class="callout">
+<p style="margin:0"><strong>The math for an agency:</strong> 20 Shopify clients,
+$249/mo, no per-order fees, white-label portal included. That's 10–20× cheaper
+per store than the incumbent stack — and the data stays yours.</p>
+</div>
+
+<p><a class="cta" href="../">Get your API key →</a></p>
+<p class="meta" style="margin-top:32px"><a href="../">Back to home</a> · <a href="/docs">API docs</a> · <a href="../privacy.html">Privacy</a></p>
+</body></html>

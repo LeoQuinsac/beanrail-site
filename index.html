@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beanrail — The financial data rail for Shopify</title>
+<meta name="description" content="Normalized Shopify payouts, orders, refunds and true-margin P&L as a JSON API — for bookkeeping agencies, apps and lenders.">
+<style>
+  :root { --bg:#0b1120; --panel:#131c31; --line:#243147; --text:#e6edf7; --muted:#8fa3bf; --accent:#6366f1; --accent2:#22d3ee; --good:#34d399; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(11,17,32,.92); backdrop-filter:blur(8px); z-index:10; }
+  header .wrap { display:flex; align-items:center; gap:20px; padding-top:14px; padding-bottom:14px; }
+  header .logo { font-weight:700; font-size:18px; }
+  header nav { margin-left:auto; display:flex; gap:18px; align-items:center; }
+  header a { color:var(--muted); text-decoration:none; font-size:14px; }
+  header a:hover { color:var(--text); }
+  .btn { display:inline-block; background:var(--accent); color:#fff; border-radius:8px; padding:9px 16px; font-size:14px; text-decoration:none; font-weight:600; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--text); }
+  .hero { padding:90px 0 70px; text-align:center; }
+  .hero h1 { font-size:44px; line-height:1.15; margin:0 0 18px; letter-spacing:-.02em; }
+  .hero h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { font-size:18px; color:var(--muted); max-width:680px; margin:0 auto 30px; }
+  .hero .btn { font-size:16px; padding:12px 22px; }
+  .hero .sub { color:var(--muted); font-size:13px; margin-top:14px; }
+  section { padding:64px 0; border-top:1px solid var(--line); }
+  h2 { font-size:28px; margin:0 0 10px; letter-spacing:-.01em; }
+  .lead { color:var(--muted); margin:0 0 30px; max-width:640px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .card h3 { margin:0 0 8px; font-size:17px; }
+  .card p { color:var(--muted); font-size:14px; margin:0; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .price { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px; position:relative; }
+  .price.hot { border-color:var(--accent); }
+  .price .name { font-weight:700; }
+  .price .amount { font-size:34px; font-weight:700; margin:10px 0 4px; }
+  .price .amount span { font-size:14px; color:var(--muted); font-weight:400; }
+  .price ul { list-style:none; margin:16px 0 0; padding:0; font-size:13px; color:var(--muted); }
+  .price li { padding:4px 0; }
+  .price li.yes { color:var(--text); }
+  .price li.yes::before { content:"✓ "; color:var(--good); }
+  .price li.no::before { content:"— "; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  pre { background:#0a0f1c; border:1px solid var(--line); border-radius:12px; padding:18px; overflow-x:auto; font-size:13px; color:#c8d6f0; }
+  pre .c { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  td .ok { color:var(--good); } td .no { color:var(--muted); }
+  footer { border-top:1px solid var(--line); padding:30px 0 50px; color:var(--muted); font-size:13px; }
+  footer a { color:var(--muted); }
+  .badge { display:inline-block; background:rgba(99,102,241,.15); border:1px solid rgba(99,102,241,.4); color:#a5b4fc; border-radius:999px; padding:3px 10px; font-size:12px; margin-bottom:18px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="logo">Beanrail</span>
+  <nav>
+    <a href="#problem">Problem</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#compare">Compare</a><a href="#quickstart">API</a>
+    <a class="btn" href="/docs">Read the docs</a>
+  </nav>
+</div></header>
+
+<div class="hero wrap">
+  <span class="badge">Shopify financial data, normalized for you</span>
+  <h1>The financial data rail<br>for <span class="grad">Shopify</span>.</h1>
+  <p>Payouts, orders, refunds, fees and true-margin P&L — synced and exposed as one clean JSON API with webhooks. Built for bookkeeping agencies, apps and lenders.</p>
+  <a class="btn" href="/docs">Get your API key →</a>
+  <p class="sub">Free for 1 store · No credit card · Syncs your store in minutes</p>
+</div>
+
+<section id="problem"><div class="wrap">
+  <h2>The pain we remove</h2>
+  <p class="lead">Every week, bookkeepers manually re-match Shopify payouts to orders in QBO, re-key refunds, and hunt for fees across screens. Apps re-build the same GraphQL sync over and over.</p>
+  <div class="grid">
+    <div class="card"><h3>Payout matching</h3><p>Know exactly which orders each payout contains, with an audit trail of charges and refunds — no more spreadsheet archaeology.</p></div>
+    <div class="card"><h3>True margins</h3><p>COGS per product makes net profit per SKU computable. Native Shopify reports stop at revenue.</p></div>
+    <div class="card"><h3>Clean JSON, webhooks</h3><p>One normalized schema across orders, refunds, balance transactions and payouts, delivered by REST + webhooks.</p></div>
+    <div class="card"><h3>Agency workflow</h3><p>Multi-client sub-accounts, scoped API keys, monthly client reports and a white-label client portal.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>What you get</h2>
+  <p class="lead">Beanrail is the data layer between Shopify and your accounting stack, your app, or your underwriting model.</p>
+  <div class="grid">
+    <div class="card"><h3>Normalized data</h3><p>Orders, line items, refunds, payouts, balance transactions — one schema, decimal money, ISO dates.</p></div>
+    <div class="card"><h3>True-margin P&L</h3><p>Daily, monthly or custom periods with fees, refunds and COGS — per store, per SKU, per client.</p></div>
+    <div class="card"><h3>Webhooks</h3><p>orders/created, orders/updated, refunds/create — with retries and a delivery journal.</p></div>
+    <div class="card"><h3>Reconciliation</h3><p>Payout ↔ orders matching with a match rate, ready to send to your client.</p></div>
+    <div class="card"><h3>Reports</h3><p>Monthly client report as CSV: P&L, product margins, payouts, reconciliation.</p></div>
+    <div class="card"><h3>White-label portal</h3><p>Your brand, your domain, a read-only dashboard for each of your clients.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="lead">Pay for what you manage. Agencies scale with sub-accounts; lenders get enterprise terms on request.</p>
+  <div class="pricing">
+    <div class="price"><div class="name">Free</div><div class="amount">$0<span>/mo</span></div><ul>
+      <li class="yes">1 store</li><li class="yes">30 days of history</li><li class="yes">P&L, payouts, orders</li><li class="no">True margin (COGS)</li><li class="no">Webhooks</li></ul></div>
+    <div class="price"><div class="name">Starter</div><div class="amount">$99<span>/mo</span></div><ul>
+      <li class="yes">5 stores</li><li class="yes">90 days of history</li><li class="yes">P&L, payouts, orders</li><li class="yes">Webhooks + retries</li><li class="no">True margin (COGS)</li></ul></div>
+    <div class="price hot"><div class="name">Pro</div><div class="amount">$249<span>/mo</span></div><ul>
+      <li class="yes">20 stores</li><li class="yes">2 years of history</li><li class="yes">Everything in Starter</li><li class="yes">True margin + per-SKU margins</li><li class="yes">Monthly client report</li></ul></div>
+    <div class="price"><div class="name">Agency</div><div class="amount">$499<span>/mo</span></div><ul>
+      <li class="yes">Unlimited stores</li><li class="yes">2 years of history</li><li class="yes">Everything in Pro</li><li class="yes">Sub-accounts + scoped keys</li><li class="yes">White-label client portal</li></ul></div>
+  </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2>How we compare</h2>
+  <p class="lead">Built for teams that need data, not another dashboard to babysit.</p>
+  <table>
+    <tr><th></th><th>Beanrail</th><th>A2X</th><th>Finaloop</th><th>Shopify reports</th></tr>
+    <tr><td>Payout ↔ order reconciliation</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="no">—</td></tr>
+    <tr><td>True margin with COGS</td><td class="ok">✓</td><td class="no">—</td><td class="ok">Partial</td><td class="no">—</td></tr>
+    <tr><td>JSON API + webhooks</td><td class="ok">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+    <tr><td>Multi-client agency workflow</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="no">—</td></tr>
+    <tr><td>White-label portal</td><td class="ok">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+    <tr><td>Starts at</td><td><b>$0</b> (Free tier)</td><td>$79/mo</td><td>$99/mo</td><td>Free</td></tr>
+  </table>
+</div></section>
+
+<section id="quickstart"><div class="wrap">
+  <h2>API quickstart</h2>
+  <p class="lead">One key, every store you manage.</p>
+  <pre><span class="c"># Install Beanrail on your store, then claim it and pull the month's P&L:</span>
+curl -H "X-Api-Key: br_..." https://api.beanrail.dev/v1/stores
+curl -H "X-Api-Key: br_..." "https://api.beanrail.dev/v1/stores/&lt;store_id&gt;/pnl?from=2026-07-01&amp;to=2026-07-31"</pre>
+  <p class="lead" style="margin-top:20px">Full reference at <a href="/docs" style="color:var(--accent2)">/docs</a> (OpenAPI included).</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Beanrail</b> — The financial data rail for Shopify. · <a href="status.html">Status</a> · <a href="privacy.html">Privacy</a> · Support: <a href="mailto:support@beanrail.dev">support@beanrail.dev</a> · Contact: hello@beanrail.dev</p>
+  <p style="margin-top:8px;font-size:13px">Blog: <a href="blog/">All posts</a> · <a href="blog/compare-a2x-finaloop-beanrail.html">A2X vs Finaloop vs Beanrail API</a> · <a href="blog/automate-shopify-bookkeeping.html">The agency automation playbook</a></p>
+  <p>Not affiliated with Shopify Inc. Shopify is a trademark of Shopify Inc.</p>
+</div></footer>
+</body></html>

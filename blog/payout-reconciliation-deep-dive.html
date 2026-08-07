@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout reconciliation deep-dive: matching Shopify payouts to orders with an API — Beanrail</title>
+<meta name="description" content="How the Beanrail reconciliation endpoint matches every Shopify payout to its orders and refunds — exact-amount matching over a 7-day window, a match-rate summary, and how agencies automate month-end.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:40px 24px;color:#0f172a;line-height:1.7;background:#fff}
+  h1{font-size:28px;line-height:1.3} h2{font-size:20px;margin-top:40px} p,li{font-size:16px;color:#334155}
+  .meta{color:#64748b;font-size:14px} a{color:#4f46e5} code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.92em}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px}
+  .cta{display:inline-block;background:#4f46e5;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;margin-top:12px;font-weight:600}
+  .callout{background:#eef2ff;border-left:4px solid #4f46e5;padding:14px 18px;border-radius:8px;margin:24px 0}
+</style>
+</head><body>
+<p class="meta"><a href="./">Beanrail blog</a> · 2026-08-07</p>
+<h1>Payout reconciliation deep-dive: matching payouts to orders with an API</h1>
+
+<p>Every Shopify store pays out on a schedule — daily, weekly, monthly — and
+each payout mixes charges, refunds, fees, disputes and adjustments. The
+bookkeeper's job is to prove the bank deposit equals the store activity:
+"which orders are in this payout, and did Shopify take the right fees?" That
+question is the single most repetitive task in e-commerce bookkeeping, so let's
+look at how it works under the hood and how to automate it with the Beanrail
+API.</p>
+
+<h2>What a payout actually contains</h2>
+<p>Shopify balance transactions fall into a few families, and each one lands in
+a different place in the books:</p>
+<ul>
+  <li><strong>Charges</strong> — the sales that generated the payout (net of processing fees).</li>
+  <li><strong>Refunds</strong> — amounts taken back out of the payout.</li>
+  <li><strong>Fees</strong> — payment processing, Shopify fees, adjustments.</li>
+  <li><strong>Disputes and reserves</strong> — chargebacks and holdbacks.</li>
+</ul>
+<p>Two payouts from the same store can have very different shapes, so the
+matching logic has to be amount-based, not position-based.</p>
+
+<h2>The matching problem</h2>
+<p>A charge transaction rarely carries the order ID in a convenient place for
+bookkeeping exports. The practical heuristic: a payout item is a charge if its
+amount matches an order total issued within a few days, and a refund if it
+matches a refund issued within the same window. Exact-amount matching over a
+±7-day window resolves the vast majority of cases without any rules engine —
+and when it can't resolve an item, the API says so instead of guessing.</p>
+
+<h2>One endpoint, the whole answer</h2>
+<p>Beanrail exposes the matching result directly:</p>
+<pre>curl "$API_HOST/v1/stores/$STORE_ID/payouts/$PAYOUT_ID/reconciliation" \
+  -H "x-api-key: $API_KEY"</pre>
+<p>The response has three parts: the payout itself, a match-rate summary, and
+the line items with their matched orders or refunds:</p>
+<pre>{
+  "payout": { "status": "paid", "issuedAt": "2026-07-15T10:00:00Z",
+              "gross": 12450.00, "fees": 512.30, "net": 11937.70 },
+  "summary": {
+    "chargeCount": 312, "chargeTotal": 12450.00,
+    "refundCount": 8,   "refundTotal": 214.50,
+    "matchedChargeTotal": 12398.00,
+    "matchedRefundTotal": 214.50,
+    "matchRate": 0.997,
+    "otherCount": 2
+  },
+  "charges": [
+    { "id": "gid://...", "kind": "CHARGE", "amount": 45.99, "fee": 1.35,
+      "net": 44.64, "occurredAt": "2026-07-12T09:12:00Z",
+      "order": { "number": "1042", "createdAt": "2026-07-12T09:11:52Z", "total": 45.99 } }
+  ],
+  "refunds": [
+    { "id": "gid://...", "kind": "REFUND", "amount": -32.00, "fee": 0,
+      "net": -32.00, "occurredAt": "2026-07-14T16:40:00Z",
+      "refund": { "orderId": "gid://...", "amount": 32.00, "createdAt": "2026-07-14T16:38:00Z" } }
+  ]
+}</pre>
+
+<h2>Turning it into a workflow</h2>
+<p>Bookkeeping agencies run this per client at month-end, and the loop is
+short:</p>
+<ol>
+  <li>List the month's payouts: <code>GET /v1/stores/:id/payouts?from=...&amp;to=...</code></li>
+  <li>Fetch <code>reconciliation</code> for each payout.</li>
+  <li>Flag any payout with <code>matchRate &lt; 0.95</code> or
+      <code>otherCount &gt; 0</code> for a human review (disputes, reserves, adjustments).</li>
+  <li>Export the client-ready monthly report (CSV or branded PDF) with the
+      reconciliation already attached.</li>
+</ol>
+<p>That flag list is usually a handful of items instead of hundreds of
+transactions — which is exactly the point. The API is deliberately best-effort
+and transparent about what it could and could not match, so the human reviewer
+only looks at the exceptions.</p>
+
+<div class="callout">
+<p style="margin:0"><strong>Result:</strong> reconciliation that took a day
+per client per month drops to an exception list reviewed in minutes. The full
+playbook is in <a href="./automate-shopify-bookkeeping.html">Automate Shopify
+bookkeeping: the agency playbook</a>.</p>
+</div>
+
+<p><a class="cta" href="../">Get your API key →</a></p>
+<p class="meta" style="margin-top:32px"><a href="../">Back to home</a> · <a href="../docs">API docs</a> · <a href="../privacy.html">Privacy</a></p>
+</body></html>

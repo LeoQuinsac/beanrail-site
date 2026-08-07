@@ -1,0 +1,8 @@
+# Beanrail static host (beanrail.com) → API app host (api.beanrail.dev)
+# App-only routes linked from the landing: docs, openapi, support, portal.
+# Replace api.beanrail.dev with the real app host before going live.
+/docs/quickstart* https://api.beanrail.dev/docs/quickstart 302
+/docs* https://api.beanrail.dev/docs 302
+/openapi.json https://api.beanrail.dev/openapi.json 302
+/support* https://api.beanrail.dev/support 302
+/portal* https://api.beanrail.dev/portal 302

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to automate Shopify bookkeeping: the agency workflow (sync → reconcile → report) — Beanrail</title>
+<meta name="description" content="A practical playbook for e-commerce bookkeeping agencies: automate payout reconciliation, per-client P&L with true margin, and monthly CSV reports with the Beanrail API — in days, not months.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:40px 24px;color:#0f172a;line-height:1.7;background:#fff}
+  h1{font-size:28px;line-height:1.3} h2{font-size:20px;margin-top:40px} p,li{font-size:16px;color:#334155}
+  .meta{color:#64748b;font-size:14px} a{color:#4f46e5} code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.92em}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px}
+  .cta{display:inline-block;background:#4f46e5;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;margin-top:12px;font-weight:600}
+  .callout{background:#eef2ff;border-left:4px solid #4f46e5;padding:14px 18px;border-radius:8px;margin:24px 0}
+</style>
+</head><body>
+<p class="meta"><a href="./">Beanrail blog</a> · 2026-08-07</p>
+<h1>Automate Shopify bookkeeping: the agency playbook</h1>
+
+<p>E-commerce bookkeeping agencies charge <strong>$995–2,499/mo per client</strong>.
+The work behind that fee is repetitive: pull payouts, match them to sales,
+categorize fees, compute margins, and produce a monthly report. Here is the
+workflow we automated for ourselves with the Beanrail API — you can copy it.</p>
+
+<h2>Step 1 — Sync everything, once</h2>
+<p>Instead of polling the Shopify admin for each client, connect each store once
+and let the pipeline run: orders, refunds, payouts and balance transactions sync
+incrementally every 15 minutes, and webhooks keep the data fresh the moment an
+order or refund happens.</p>
+<pre>curl -X POST "$API_HOST/v1/stores/my-store.myshopify.com/claim" \
+  -H "x-api-key: $API_KEY"</pre>
+
+<h2>Step 2 — Let the API do the classification</h2>
+<p>The balance transactions come back categorized
+(<code>sales</code>, <code>refunds</code>, <code>payment_fees</code>,
+<code>adjustments</code>, <code>disputes</code>, <code>reserves</code>), so your
+chart-of-accounts mapping is a small lookup table instead of a hand-written
+rules engine.</p>
+
+<h2>Step 3 — Reconcile payouts to orders</h2>
+<p>The painful manual task — "which orders are in this payout?" — is a single
+endpoint. Beanrail matches each payout to its orders and refunds using exact
+amount matches over ±7 days:</p>
+<pre>curl "$API_HOST/v1/stores/$STORE_ID/payouts/$PAYOUT_ID/reconciliation" \
+  -H "x-api-key: $API_KEY"</pre>
+
+<h2>Step 4 — True margin with COGS</h2>
+<p>Upload product costs once, and every report includes revenue − fees −
+refunds − COGS − shipping, per order and per SKU. That is the number your
+clients actually ask about at month-end, and it is computed from the same data
+you already have.</p>
+
+<h2>Step 5 — Deliver the monthly report automatically</h2>
+<p>Generate the client-ready CSV (P&amp;L, product margins, payouts,
+reconciliation) for any month and email it — or expose it in a white-label
+client portal where your client can log in with a scoped key and see only their
+stores.</p>
+<pre>curl "$API_HOST/v1/stores/$STORE_ID/report.csv?month=2026-07" \
+  -H "x-api-key: $API_KEY" -o july-2026-report.csv</pre>
+
+<div class="callout">
+<p style="margin:0"><strong>Result:</strong> a 20-client portfolio runs on one
+$249/mo plan. Reconciliation that took a day per client per month now takes
+minutes — and the margin report is never late again.</p>
+</div>
+
+<h2>What to build first</h2>
+<ul>
+<li>Week 1: connect 2 pilot stores, reconcile last month, compare with your
+manual work.</li>
+<li>Week 2: automate the monthly CSV delivery (a cron job + your email tool).</li>
+<li>Week 3: roll out the white-label portal to clients.</li>
+</ul>
+
+<p><a class="cta" href="../">Start with a free install →</a></p>
+<p class="meta" style="margin-top:32px"><a href="../">Back to home</a> · <a href="/docs">API docs</a> · <a href="/support">Support</a></p>
+</body></html>
