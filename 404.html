@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting… — Beanrail</title>
+<script>
+  // Temporary bridge: app-only paths (docs, portal, support, openapi) point to
+  // the live app. Replace APP_HOST with the final api.beanrail.dev when the
+  // domain is deployed (see README).
+  var APP_HOST = "https://terrace-season-lane-sorted.trycloudflare.com";
+  var path = location.pathname.replace(/^\/beanrail-site/, "") || "/";
+  var appPaths = ["/docs", "/docs/quickstart", "/openapi.json", "/support", "/portal", "/status.html", "/privacy.html"];
+  if (appPaths.some(function (p) { return path === p || path.indexOf(p + "/") === 0; })) {
+    location.replace(APP_HOST + path);
+  } else {
+    location.replace(APP_HOST + "/site");
+  }
+</script>
+</head><body>Redirecting to the Beanrail app…</body></html>
